@@ -20,7 +20,7 @@ I build the AI part and the product around it: auth, billing, multi-tenancy and 
 <td>
 <b>Attendance that can't be faked.</b> A phone camera reads the student's fingerprint and face, so there's no scanner to buy. A liveness check, a rotating QR code and a GPS fence stop proxy attendance. It's live.
 <br><br>
-<a href="https://attendify.pro"><img src="assets/buttons/live.svg" height="38" alt="Live site"></a>
+<a href="https://attendify.cc"><img src="assets/buttons/live.svg" height="38" alt="Live site"></a>
 <a href="https://github.com/shakaibarsalan/attendify-pro"><img src="assets/buttons/source.svg" height="38" alt="Source code"></a>
 <br><br>
 <sub>React · Node.js · FastAPI · InsightFace · MediaPipe · PostgreSQL</sub>
