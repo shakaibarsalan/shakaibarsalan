@@ -82,5 +82,5 @@ Attendance that can't be faked: a phone camera reads the student's fingerprint a
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shakaibarsalan/shakaibarsalan/stats/stats-dark.svg">
-  <img src="https://raw.githubusercontent.com/shakaibarsalan/shakaibarsalan/stats/stats-light.svg" width="100%" alt="My GitHub activity over the last 12 months: contributions, streaks, a contribution heatmap and top languages. Updated every 6 hours.">
+  <img src="https://raw.githubusercontent.com/shakaibarsalan/shakaibarsalan/stats/stats-light.svg" width="100%" alt="My GitHub activity over the last 12 months: contributions, streaks and top languages. Updated every 6 hours.">
 </picture>

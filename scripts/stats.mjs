@@ -1,6 +1,8 @@
-// Live GitHub stats card: last-12-months contributions, streaks, a heatmap and top
-// languages. The workflow in .github/workflows/stats.yml runs this daily and publishes
+// Live GitHub stats card: last-12-months contributions, streaks and top languages. The
+// workflow in .github/workflows/stats.yml runs this every 6 hours and publishes
 // stats-dark.svg / stats-light.svg on the `stats` branch.
+// No per-day heatmap here: the Action's default token only sees public contributions, so
+// a day grid would quietly disagree with the real calendar GitHub renders on the profile.
 // Local run: GITHUB_TOKEN=... node stats.mjs   (writes into STATS_OUT, default ../out)
 import fs from "node:fs";
 import path from "node:path";
@@ -30,7 +32,7 @@ const { user } = await gql(
     repositories(first:100, ownerAffiliations:OWNER, privacy:PUBLIC, isFork:false){
       totalCount nodes{ languages(first:10, orderBy:{field:SIZE, direction:DESC}){ edges{ size node{ name } } } } }
     contributionsCollection{ contributionCalendar{ totalContributions
-      weeks{ contributionDays{ date contributionCount contributionLevel } } } } } }`,
+      weeks{ contributionDays{ date contributionCount } } } } } }`,
   { l: LOGIN },
 );
 
@@ -59,56 +61,38 @@ if (langs.length > 5) {
 
 const stats = {
   contributions: cal.totalContributions, current, longest, repos: user.repositories.totalCount,
-  langs, days, updated: new Date().toISOString().slice(0, 10),
+  langs, updated: new Date().toISOString().slice(0, 10),
 };
 
 const fmt = (n) => n.toLocaleString("en-US");
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 function card(t) {
-  const W = 1280, H = 296, P = 36;
+  // No heatmap: the Action's token can only see public contributions (6,434 vs the
+  // real 6,443 the day this was written), so a day-by-day grid here would quietly
+  // disagree with GitHub's own calendar right below it. The totals below have the
+  // same small gap, which is why this card is a summary, not the source of truth.
+  const W = 1280, H = 208, P = 36;
   const o = [];
   o.push(`<rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="22" fill="${t.bg}" stroke="${t.border}" stroke-width="1.5"/>`);
   o.push(text("LAST 12 MONTHS ON GITHUB", fonts.mono500, 14, P + 4, P + 18, { ls: 1.8 }).el(t.accent));
   o.push(text(`updated ${stats.updated} by a GitHub Action`, fonts.mono400, 13, W - P - 4, P + 18, { anchor: "end" }).el(t.dim));
 
-  // four numbers, 2 x 2
+  // four numbers, one row
   const tiles = [
     [fmt(stats.contributions), "contributions"],
     [`${stats.current} ${stats.current === 1 ? "day" : "days"}`, "current streak"],
     [`${stats.longest} days`, "longest streak"],
     [fmt(stats.repos), "public repos"],
   ];
+  const TY = 112, TW = (W - 2 * P - 8) / 4;
   tiles.forEach(([num, label], i) => {
-    const x = P + 4 + (i % 2) * 236, y = 120 + Math.floor(i / 2) * 104;
-    o.push(text(num, fonts.sans700, 44, x, y).el(t.text));
-    o.push(text(label.toUpperCase(), fonts.mono400, 12.5, x + 2, y + 28, { ls: 1.4 }).el(t.dim));
+    const x = P + 4 + i * TW;
+    o.push(text(num, fonts.sans700, 40, x, TY).el(t.text));
+    o.push(text(label.toUpperCase(), fonts.mono400, 12.5, x + 2, TY + 26, { ls: 1.4 }).el(t.dim));
   });
 
-  // heatmap, one column per week
-  const HX = 560, HY = 92, cell = 10.6, gap = 2.3, step = cell + gap;
-  // Same 5 buckets GitHub itself uses for the calendar below, so the two always agree:
-  // the boundaries are GitHub's own per-user quartiles, not a fixed scale we invent here.
-  const LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
-  const ops = [0, 0.3, 0.5, 0.75, 1];
-  cal.weeks.forEach((w, wi) => {
-    const x = HX + wi * step;
-    // One label per month, at the first week column that reaches its 1st (GitHub's own rule).
-    const first = w.contributionDays.find((d) => d.date.endsWith("-01"));
-    if (first && wi < cal.weeks.length - 2) {
-      o.push(text(MONTHS[+first.date.slice(5, 7) - 1], fonts.mono400, 11.5, x, HY - 10).el(t.dim));
-    }
-    for (const d of w.contributionDays) {
-      const y = HY + new Date(d.date + "T00:00:00Z").getUTCDay() * step;
-      const lv = LEVELS[d.contributionLevel] ?? 0;
-      o.push(lv
-        ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2.4" fill="${t.accent}" fill-opacity="${ops[lv]}"/>`
-        : `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2.4" fill="${t.faint}" fill-opacity="${t.name === "dark" ? 0.45 : 0.4}"/>`);
-    }
-  });
-
-  // language bar
-  const BX = HX, BY = 216, BW = W - P - 4 - HX;
+  // language bar, full width
+  const BX = P + 4, BY = 164, BW = W - 2 * P - 8;
   o.push(text("TOP LANGUAGES IN PUBLIC REPOS", fonts.mono400, 12.5, BX, BY - 12, { ls: 1.4 }).el(t.dim));
   const shades = [1, 0.72, 0.5, 0.32, 0.18];
   o.push(`<clipPath id="bar"><rect x="${BX}" y="${BY}" width="${BW}" height="12" rx="6"/></clipPath><g clip-path="url(#bar)">`);
@@ -119,15 +103,6 @@ function card(t) {
     bx += w;
   });
   o.push(`</g>`);
-  let lx = BX;
-  stats.langs.forEach((l, i) => {
-    o.push(`<rect x="${lx}" y="${BY + 30}" width="11" height="11" rx="3" fill="${t.accent}" fill-opacity="${shades[i]}"/>`);
-    const name = text(l.name, fonts.sans600, 15, lx + 18, BY + 41);
-    o.push(name.el(t.text));
-    const pct = text(`${l.pct.toFixed(1)}%`, fonts.mono400, 13, lx + 18 + name.w + 7, BY + 41);
-    o.push(pct.el(t.dim));
-    lx = pct.x + pct.w + 26;
-  });
 
   return svg(W, H,
     `GitHub, last 12 months: ${fmt(stats.contributions)} contributions, current streak ${stats.current} days, longest streak ${stats.longest} days, ${stats.repos} public repos. Top languages: ${stats.langs.map((l) => `${l.name} ${l.pct.toFixed(0)}%`).join(", ")}.`,
