@@ -30,7 +30,7 @@ const { user } = await gql(
     repositories(first:100, ownerAffiliations:OWNER, privacy:PUBLIC, isFork:false){
       totalCount nodes{ languages(first:10, orderBy:{field:SIZE, direction:DESC}){ edges{ size node{ name } } } } }
     contributionsCollection{ contributionCalendar{ totalContributions
-      weeks{ contributionDays{ date contributionCount } } } } } }`,
+      weeks{ contributionDays{ date contributionCount contributionLevel } } } } } }`,
   { l: LOGIN },
 );
 
@@ -87,20 +87,20 @@ function card(t) {
 
   // heatmap, one column per week
   const HX = 560, HY = 92, cell = 10.6, gap = 2.3, step = cell + gap;
-  const max = Math.max(1, ...stats.days.map((d) => d.contributionCount));
-  const level = (c) => (c === 0 ? 0 : Math.min(4, Math.ceil(Math.sqrt(c / max) * 4)));
+  // Same 5 buckets GitHub itself uses for the calendar below, so the two always agree:
+  // the boundaries are GitHub's own per-user quartiles, not a fixed scale we invent here.
+  const LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
   const ops = [0, 0.3, 0.5, 0.75, 1];
-  let lastLabel = -99;
   cal.weeks.forEach((w, wi) => {
     const x = HX + wi * step;
+    // One label per month, at the first week column that reaches its 1st (GitHub's own rule).
     const first = w.contributionDays.find((d) => d.date.endsWith("-01"));
-    if (first && x - lastLabel > 34 && wi < cal.weeks.length - 2) {
+    if (first && wi < cal.weeks.length - 2) {
       o.push(text(MONTHS[+first.date.slice(5, 7) - 1], fonts.mono400, 11.5, x, HY - 10).el(t.dim));
-      lastLabel = x;
     }
     for (const d of w.contributionDays) {
       const y = HY + new Date(d.date + "T00:00:00Z").getUTCDay() * step;
-      const lv = level(d.contributionCount);
+      const lv = LEVELS[d.contributionLevel] ?? 0;
       o.push(lv
         ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2.4" fill="${t.accent}" fill-opacity="${ops[lv]}"/>`
         : `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2.4" fill="${t.faint}" fill-opacity="${t.name === "dark" ? 0.45 : 0.4}"/>`);
