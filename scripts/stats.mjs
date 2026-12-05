@@ -71,7 +71,7 @@ function card(t) {
   // real 6,443 the day this was written), so a day-by-day grid here would quietly
   // disagree with GitHub's own calendar right below it. The totals below have the
   // same small gap, which is why this card is a summary, not the source of truth.
-  const W = 1280, H = 208, P = 36;
+  const W = 1280, H = 264, P = 36;
   const o = [];
   o.push(`<rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="22" fill="${t.bg}" stroke="${t.border}" stroke-width="1.5"/>`);
   o.push(text("LAST 12 MONTHS ON GITHUB", fonts.mono500, 14, P + 4, P + 18, { ls: 1.8 }).el(t.accent));
@@ -91,8 +91,8 @@ function card(t) {
     o.push(text(label.toUpperCase(), fonts.mono400, 12.5, x + 2, TY + 26, { ls: 1.4 }).el(t.dim));
   });
 
-  // language bar, full width
-  const BX = P + 4, BY = 164, BW = W - 2 * P - 8;
+  // language bar, full width, with its own clear gap above the tile row and a legend below
+  const BX = P + 4, BY = 198, BW = W - 2 * P - 8;
   o.push(text("TOP LANGUAGES IN PUBLIC REPOS", fonts.mono400, 12.5, BX, BY - 12, { ls: 1.4 }).el(t.dim));
   const shades = [1, 0.72, 0.5, 0.32, 0.18];
   o.push(`<clipPath id="bar"><rect x="${BX}" y="${BY}" width="${BW}" height="12" rx="6"/></clipPath><g clip-path="url(#bar)">`);
@@ -103,6 +103,15 @@ function card(t) {
     bx += w;
   });
   o.push(`</g>`);
+  let lx = BX;
+  stats.langs.forEach((l, i) => {
+    o.push(`<rect x="${lx}" y="${BY + 30}" width="11" height="11" rx="3" fill="${t.accent}" fill-opacity="${shades[i]}"/>`);
+    const name = text(l.name, fonts.sans600, 15, lx + 18, BY + 41);
+    o.push(name.el(t.text));
+    const pct = text(`${l.pct.toFixed(1)}%`, fonts.mono400, 13, lx + 18 + name.w + 7, BY + 41);
+    o.push(pct.el(t.dim));
+    lx = pct.x + pct.w + 26;
+  });
 
   return svg(W, H,
     `GitHub, last 12 months: ${fmt(stats.contributions)} contributions, current streak ${stats.current} days, longest streak ${stats.longest} days, ${stats.repos} public repos. Top languages: ${stats.langs.map((l) => `${l.name} ${l.pct.toFixed(0)}%`).join(", ")}.`,
