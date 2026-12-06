@@ -13,6 +13,8 @@
 
 I build AI that answers your customers, on the phone or on your website, in English, Urdu or Hindi.
 
+Hire me for voice AI agents, RAG chatbots, automation or SaaS: [shakaib.vercel.app/services](https://shakaib.vercel.app/services) · Research: [shakaib.vercel.app/research](https://shakaib.vercel.app/research)
+
 ### Projects
 
 <table>
