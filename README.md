@@ -13,23 +13,15 @@
 
 I build AI that answers your customers, on the phone or on your website, in English, Urdu or Hindi.
 
-### Featured: Attendify
-
-<table>
-<tr>
-<td>
-Attendance that can't be faked: a phone camera reads the student's fingerprint and face, with a liveness check, a rotating QR code and a GPS fence against proxy attendance, no scanner to buy.
-<br><br>
-<a href="https://attendify.cc"><img src="assets/buttons/live.svg" height="38" alt="Live site"></a>
-<a href="https://github.com/shakaibarsalan/attendify-pro"><img src="assets/buttons/source.svg" height="38" alt="Source code"></a>
-</td>
-<td width="290"><img src="assets/featured/attendify.webp" width="290" alt="Hand-drawn animation: a phone is sketched, fingerprint ridges appear on its screen, then face match, liveness check, rotating QR code and GPS geofence are ticked off."></td>
-</tr>
-</table>
-
 ### Projects
 
 <table>
+<tr>
+<td align="center" width="56"><img src="assets/icons/attendify.svg" width="40" alt=""></td>
+<td width="210"><a href="https://attendify.cc"><b>Attendify</b></a><br><sub>fingerprint + face attendance</sub></td>
+<td>Attendance that can't be faked: reads a fingerprint and face from a phone camera, with liveness, a rotating QR code and a GPS fence</td>
+<td align="right"><a href="https://attendify.cc"><img src="assets/badges/live.svg" height="24" alt="Live"></a></td>
+</tr>
 <tr>
 <td align="center" width="56"><img src="assets/icons/sandstorms.svg" width="40" alt=""></td>
 <td width="210"><a href="https://sandstorms.ai"><b>Sandstorms AI</b></a><br><sub>at FourDevs.ai</sub></td>
