@@ -90,13 +90,13 @@ function header(t) {
   const sY = 340;
   const openW = measure("Open to work", fonts.sans600, 20);
   const whereS = "Lahore  ·  Islamabad  ·  remote", whereW = measure(whereS, fonts.mono400, 16);
-  const siteW = measure("shakaib.vercel.app", fonts.mono500, 16);
+  const siteW = measure("shakaib.tech", fonts.mono500, 16);
   const sx = C - (26 + openW + 20 + whereW + 30 + siteW) / 2;
   body.push(`<g>${appear(1.1)}`);
   body.push(`<circle cx="${f(sx + 7)}" cy="${sY - 7}" r="5.5" fill="${t.accent}"/><circle cx="${f(sx + 7)}" cy="${sY - 7}" r="5" fill="none" stroke="${t.accent}" stroke-width="2"><animate attributeName="r" values="5;15" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2s" repeatCount="indefinite"/></circle>`);
   const open = text("Open to work", fonts.sans600, 20, sx + 26, sY);
   const where = text(whereS, fonts.mono400, 16, sx + 26 + openW + 20, sY);
-  const site = text("shakaib.vercel.app", fonts.mono500, 16, where.x + whereW + 30, sY);
+  const site = text("shakaib.tech", fonts.mono500, 16, where.x + whereW + 30, sY);
   body.push(open.el(t.text) + where.el(t.dim));
   body.push(`<rect x="${f(where.x + whereW + 14)}" y="${sY - 14}" width="1.5" height="17" fill="${t.faint}"/>${site.el(t.text)}</g>`);
 
