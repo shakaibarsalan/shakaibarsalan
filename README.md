@@ -1,4 +1,4 @@
-<a href="https://shakaib.tech">
+<a href="https://shakaib.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
     <img src="assets/header-light.svg" width="100%" alt="Muhammad Shakaib Arsalan. AI engineer and full-stack developer. I build AI products end to end. Open to work in Lahore, Islamabad or remote.">
@@ -6,14 +6,14 @@
 </a>
 
 <p align="center">
-  <a href="https://shakaib.tech"><img src="assets/buttons/portfolio.svg" height="40" alt="Portfolio"></a>
+  <a href="https://shakaib.dev"><img src="assets/buttons/portfolio.svg" height="40" alt="Portfolio"></a>
   <a href="https://www.linkedin.com/in/shakaib-arsalan"><img src="assets/buttons/linkedin.svg" height="40" alt="LinkedIn"></a>
-  <a href="mailto:hi@shakaib.tech"><img src="assets/buttons/email.svg" height="40" alt="Email me"></a>
+  <a href="mailto:hi@shakaib.dev"><img src="assets/buttons/email.svg" height="40" alt="Email me"></a>
 </p>
 
 I build AI that answers your customers, on the phone or on your website, in English, Urdu or Hindi.
 
-Hire me for voice AI agents, RAG chatbots, automation or SaaS: [shakaib.tech/services](https://shakaib.tech/services) · Research: [shakaib.tech/research](https://shakaib.tech/research)
+Hire me for voice AI agents, RAG chatbots, automation or SaaS: [shakaib.dev/services](https://shakaib.dev/services) · Research: [shakaib.dev/research](https://shakaib.dev/research)
 
 ### Projects
 
