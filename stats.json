@@ -1,29 +1,29 @@
 {
-  "contributions": 7087,
-  "current": 103,
-  "longest": 103,
-  "repos": 24,
+  "contributions": 7125,
+  "current": 104,
+  "longest": 104,
+  "repos": 23,
   "langs": [
     {
       "name": "TypeScript",
-      "pct": 44.57901746129538
+      "pct": 44.629683051040736
     },
     {
       "name": "Python",
-      "pct": 35.624541479223225
+      "pct": 35.99752404037166
     },
     {
       "name": "JavaScript",
-      "pct": 6.773827945588491
+      "pct": 6.780905762371719
     },
     {
       "name": "TeX",
-      "pct": 3.594704771245659
+      "pct": 3.5924693031786434
     },
     {
       "name": "Other",
-      "pct": 9.42790834264725
+      "pct": 8.999417843037243
     }
   ],
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
 }
